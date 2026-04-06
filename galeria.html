@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galería | MR. PATITAS · Clínica Veterinaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--ink:#0e0c1a;--deep:#1a1040;--plum:#3d2080;--violet:#6040c8;--mint:#1fd4a4;--foam:#e8fff8;--cream:#fafaf7;--sand:#f2ede5;--muted:#7c7a8c;--r-md:20px;--r-lg:32px;--r-xl:48px;--ease-expo:cubic-bezier(0.16,1,0.3,1);--ease-spring:cubic-bezier(0.34,1.56,0.64,1);--shadow-card:0 2px 4px rgba(14,12,26,.04),0 16px 40px rgba(14,12,26,.10);--shadow-glow:0 0 50px rgba(31,212,164,.40);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;cursor:none;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;width:100%;}
+
+#c-dot,#c-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);}
+#c-dot{width:7px;height:7px;background:var(--mint);}
+#c-ring{width:38px;height:38px;border:1.5px solid rgba(96,64,200,.5);transition:width .4s var(--ease-expo),height .4s var(--ease-expo),border-color .4s,background .4s;}
+.cursor-hover #c-ring{width:56px;height:56px;border-color:var(--mint);background:rgba(31,212,164,.07);}
+
+.paws-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.paw-bg{position:absolute;opacity:0;animation:risePaw linear infinite;user-select:none;}
+@keyframes risePaw{0%{transform:translateY(105vh) rotate(0deg);opacity:0;}8%{opacity:.07;}92%{opacity:.07;}100%{transform:translateY(-15vh) rotate(600deg);opacity:0;}}
+
+.nav{position:fixed;top:0;inset-inline:0;z-index:9000;padding:22px 6%;display:flex;align-items:center;justify-content:space-between;transition:all .6s var(--ease-expo);}
+.nav.stuck{padding:14px 6%;background:rgba(250,250,247,.94);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 1px 0 rgba(14,12,26,.06),0 6px 24px rgba(14,12,26,.04);}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Playfair Display',serif;font-weight:900;font-size:1.4rem;color:var(--deep);}
+.brand-paw{width:38px;height:38px;background:var(--mint);border-radius:11px;display:grid;place-items:center;font-size:1.15rem;transition:transform .4s var(--ease-spring);}
+.brand:hover .brand-paw{transform:rotate(-12deg) scale(1.1);}
+.nav-links{display:flex;gap:34px;list-style:none;}
+.nav-links a{font-size:.87rem;font-weight:500;color:var(--muted);position:relative;transition:color .3s;}
+.nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--mint);border-radius:2px;transition:width .35s var(--ease-expo);}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{width:100%;}
+.nav-links a.active{color:var(--violet);}
+.nav-links a.active::after{width:100%;background:var(--violet);}
+.nav-btn{display:flex;align-items:center;gap:8px;background:var(--mint);color:var(--deep) !important;font-weight:700 !important;font-size:.84rem !important;padding:10px 22px;border-radius:50px;transition:transform .4s var(--ease-spring),box-shadow .4s !important;}
+.nav-btn::after{display:none !important;}
+.nav-btn:hover{transform:translateY(-3px) scale(1.04) !important;box-shadow:var(--shadow-glow) !important;color:var(--deep) !important;}
+
+.page-hero{padding:150px 6% 90px;background:linear-gradient(135deg,var(--deep) 0%,var(--plum) 60%,#1a3570 100%);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 80% 50%,rgba(31,212,164,.2) 0%,transparent 60%);}
+.page-hero-inner{position:relative;z-index:1;max-width:680px;}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:14px;}
+.tag::before{content:'';width:22px;height:2px;background:var(--mint);border-radius:2px;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6vw,4.2rem);font-weight:900;color:white;line-height:1.08;letter-spacing:-2px;margin-bottom:20px;}
+.page-hero h1 em{font-style:italic;color:var(--mint);}
+.page-hero p{font-size:1rem;color:rgba(255,255,255,.55);line-height:1.8;max-width:520px;}
+.hero-deco{position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:180px;opacity:.05;animation:spin 40s linear infinite;}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg);}}
+
+/* FILTER TABS */
+.gallery-filters{padding:50px 6% 0;display:flex;gap:12px;flex-wrap:wrap;}
+.filter-btn{display:flex;align-items:center;gap:8px;padding:10px 22px;border-radius:50px;border:1.5px solid rgba(14,12,26,.1);background:white;color:var(--muted);font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:500;cursor:pointer;transition:all .35s var(--ease-expo);}
+.filter-btn:hover{border-color:var(--violet);color:var(--violet);}
+.filter-btn.active{background:var(--violet);border-color:var(--violet);color:white;}
+
+/* MASONRY GALLERY */
+.gallery-wrap{padding:40px 6% 100px;}
+.masonry{columns:3;column-gap:18px;}
+.g-item{break-inside:avoid;margin-bottom:18px;position:relative;border-radius:var(--r-md);overflow:hidden;cursor:pointer;}
+.g-item img{width:100%;height:auto;display:block;transition:transform .8s var(--ease-expo);}
+.g-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,12,26,.7) 0%,transparent 60%);opacity:0;transition:opacity .4s;}
+.g-overlay-text{position:absolute;bottom:20px;left:20px;right:20px;color:white;transform:translateY(12px);transition:transform .4s var(--ease-expo);}
+.g-overlay-text span{font-size:.85rem;font-weight:600;display:block;}
+.g-overlay-text small{font-size:.75rem;opacity:.7;}
+.g-item:hover img{transform:scale(1.07);}
+.g-item:hover .g-overlay{opacity:1;}
+.g-item:hover .g-overlay-text{transform:translateY(0);}
+.g-item.tall img{height:420px;object-fit:cover;}
+.g-item.wide img{height:280px;object-fit:cover;}
+.g-item.normal img{height:240px;object-fit:cover;}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;z-index:99000;background:rgba(14,12,26,.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;}
+.lightbox.open{opacity:1;pointer-events:all;}
+.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:var(--r-md);box-shadow:0 40px 100px rgba(0,0,0,.5);transform:scale(.9);transition:transform .5s var(--ease-spring);}
+.lightbox.open img{transform:scale(1);}
+.lb-close{position:absolute;top:24px;right:28px;width:44px;height:44px;background:rgba(255,255,255,.1);border:none;border-radius:50%;color:white;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:background .3s,transform .3s var(--ease-spring);}
+.lb-close:hover{background:rgba(255,255,255,.2);transform:scale(1.1) rotate(90deg);}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;background:rgba(255,255,255,.1);border:none;border-radius:50%;color:white;font-size:1.2rem;cursor:pointer;display:grid;place-items:center;transition:background .3s;}
+.lb-nav:hover{background:rgba(255,255,255,.2);}
+.lb-prev{left:24px;}
+.lb-next{right:24px;}
+
+/* CTA */
+.cta-band{margin:0 6% 90px;background:linear-gradient(130deg,var(--deep),var(--plum));border-radius:var(--r-xl);padding:72px 72px;display:flex;align-items:center;justify-content:space-between;gap:48px;position:relative;overflow:hidden;}
+.cta-band::after{content:'🐾';position:absolute;font-size:200px;right:-10px;bottom:-40px;opacity:.05;transform:rotate(-20deg);pointer-events:none;}
+.cta-band::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(31,212,164,.07) 50%,transparent 70%);animation:shimmer 6s ease-in-out infinite;}
+@keyframes shimmer{0%,100%{transform:translateX(-100%);}50%{transform:translateX(100%);}}
+.cta-text{position:relative;}
+.cta-text .tag{color:rgba(255,255,255,.45);}
+.cta-text .tag::before{background:rgba(255,255,255,.3);}
+.cta-text h2{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:white;letter-spacing:-1px;line-height:1.15;}
+.cta-text p{color:rgba(255,255,255,.5);font-size:.9rem;margin-top:10px;}
+.cta-btns{display:flex;flex-direction:column;gap:12px;flex-shrink:0;position:relative;}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--mint);color:var(--deep);font-weight:700;font-size:.9rem;padding:16px 36px;border-radius:50px;border:none;cursor:pointer;transition:transform .5s var(--ease-spring),box-shadow .5s;}
+.btn-primary:hover{transform:translateY(-5px) scale(1.02);box-shadow:var(--shadow-glow);color:var(--deep);}
+.btn-phone{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);font-weight:500;font-size:.88rem;padding:14px 30px;border-radius:50px;background:transparent;cursor:pointer;transition:border-color .3s,background .3s,transform .4s var(--ease-spring);}
+.btn-phone:hover{border-color:var(--mint);background:rgba(31,212,164,.1);transform:translateY(-2px);color:white;}
+
+footer{background:var(--ink);color:rgba(255,255,255,.55);padding:80px 6% 40px;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:52px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:36px;}
+.f-logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:900;font-size:1.3rem;color:white;margin-bottom:16px;}
+.f-logo-paw{width:36px;height:36px;background:var(--mint);border-radius:10px;display:grid;place-items:center;font-size:1.1rem;}
+.f-brand p{font-size:.87rem;line-height:1.75;max-width:250px;}
+.f-socials{display:flex;gap:10px;margin-top:26px;}
+.f-soc{width:40px;height:40px;border-radius:11px;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:rgba(255,255,255,.6);font-size:.95rem;transition:background .3s,border-color .3s,color .3s,transform .4s var(--ease-spring);}
+.f-soc:hover{background:var(--mint);border-color:var(--mint);color:var(--deep);transform:translateY(-3px);}
+.f-col h5{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:700;color:white;margin-bottom:22px;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.f-col ul a{font-size:.86rem;color:rgba(255,255,255,.45);transition:color .3s,padding-left .3s;}
+.f-col ul a:hover{color:var(--mint);padding-left:5px;}
+.f-contact-row{display:flex;gap:10px;font-size:.86rem;margin-bottom:13px;}
+.f-contact-row i{color:var(--mint);margin-top:2px;flex-shrink:0;width:14px;}
+.footer-bot{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;opacity:.35;flex-wrap:wrap;gap:10px;}
+
+.wa-float{position:fixed;bottom:30px;right:30px;z-index:8000;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.wa-tip{background:white;color:var(--deep);font-size:.82rem;font-weight:600;padding:8px 15px;border-radius:9px;box-shadow:var(--shadow-card);opacity:0;transform:translateX(8px);transition:all .35s var(--ease-expo);pointer-events:none;white-space:nowrap;}
+.wa-float:hover .wa-tip{opacity:1;transform:translateX(0);}
+.wa-bubble{width:60px;height:60px;background:#25d366;border-radius:50%;display:grid;place-items:center;color:white;font-size:1.65rem;box-shadow:0 10px 36px rgba(37,211,102,.45);transition:transform .5s var(--ease-spring),box-shadow .5s;}
+.wa-float:hover .wa-bubble{transform:scale(1.12) rotate(-10deg);box-shadow:0 16px 50px rgba(37,211,102,.6);}
+
+.cookie{position:fixed;bottom:0;inset-inline:0;z-index:9500;background:var(--deep);padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:2px solid var(--mint);transform:translateY(100%);transition:transform .55s var(--ease-expo);}
+.cookie.show{transform:translateY(0);}
+.cookie p{font-size:.84rem;color:rgba(255,255,255,.65);}
+.cookie-btns{display:flex;gap:10px;flex-shrink:0;}
+.cookie-ok{background:var(--mint);color:var(--deep);border:none;padding:10px 24px;border-radius:8px;font-weight:700;font-size:.83rem;cursor:pointer;}
+.cookie-no{background:transparent;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15);padding:10px 20px;border-radius:8px;font-size:.83rem;cursor:pointer;}
+.paw-part{position:fixed;pointer-events:none;z-index:99997;font-size:2rem;opacity:0;animation:pawPop .9s var(--ease-expo) forwards;}
+@keyframes pawPop{0%{transform:translate(-50%,-50%) scale(0) rotate(var(--r));opacity:0;}28%{opacity:1;transform:translate(-50%,-50%) scale(1.3) rotate(var(--r));}100%{opacity:0;transform:translate(-50%,calc(-50% - 100px)) scale(.7) rotate(var(--r));}}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease-expo),transform .9s var(--ease-expo);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){.masonry{columns:2;}}
+@media(max-width:600px){.masonry{columns:1;}.gallery-wrap{padding:30px 5% 80px;}.gallery-filters{padding:40px 5% 0;}.page-hero{padding:120px 5% 70px;}.nav{padding:14px 5%;}.footer-grid{grid-template-columns:1fr;}.cta-band{flex-direction:column;text-align:center;padding:44px 24px;margin:0 5% 70px;}.nav-links li:not(:last-child){display:none;}}
+</style>
+</head>
+<body>
+<div id="c-dot"></div>
+<div id="c-ring"></div>
+<div class="paws-layer" id="pawsLayer"></div>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="brand">
+    <div class="brand-paw">🐾</div>
+    MR. PATITAS
+  </a>
+  <ul class="nav-links">
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="galeria.html" class="active">Galería</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+    <li><a href="https://wa.me/50672925751" class="nav-btn"><i class="fab fa-whatsapp"></i> Agendar cita</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="hero-deco">📸</div>
+  <div class="page-hero-inner">
+    <div class="tag">Nuestros momentos</div>
+    <h1>La <em>galería</em> de MR. PATITAS</h1>
+    <p>Conoce nuestra clínica, nuestro equipo y los pacientes que llenan nuestros días de alegría.</p>
+  </div>
+</section>
+
+<div class="gallery-filters reveal">
+  <button class="filter-btn active" data-filter="all"><i class="fas fa-th"></i> Todos</button>
+  <button class="filter-btn" data-filter="mascotas"><i class="fas fa-paw"></i> Mascotas</button>
+  <button class="filter-btn" data-filter="clinica"><i class="fas fa-hospital"></i> Clínica</button>
+  <button class="filter-btn" data-filter="grooming"><i class="fas fa-scissors"></i> Grooming</button>
+</div>
+
+<div class="gallery-wrap">
+  <div class="masonry" id="masonry">
+    <div class="g-item tall" data-cat="mascotas">
+      <img src="https://images.unsplash.com/photo-1601758123927-196b64c1a6f1?w=600&q=80" alt="Perro en la clínica" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-text"><span>Nuestros pacientes</span><small>🐾 MR. PATITAS</small></div></div>
+    </div>
+    <div class="g-item normal" data-cat="mascotas">
+      <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&q=80" alt="Cachorro feliz" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-text"><span>Cachorro feliz</span><small>🐾 MR. PATITAS</small></div></div>
+    </div>
+    <div class="g-item wide" data-cat="clinica">
+      <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=600&q=80" alt="Atención veterinaria" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-text"><span>Atención profesional</span><small>🏥 MR. PATITAS</small></div></div>
+    </div>
+    <div class="g-item normal" data-cat="mascotas">
+      <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?w=600&q=80" alt="Perro sonriendo" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-text"><span>Siempre felices</span><small>🐾 MR. PATITAS</small></div></div>
+    </div>
+    <div class="g-item tall" data-cat="grooming">
+      <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80" alt="Grooming" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-text"><span>Grooming premium</span><small>✂️ MR. PATITAS</small></div></div>
+    </div>
+    <div class="g-item normal" data-cat="mascotas">
+      <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=600&q=80" alt="Perro golden" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-text"><span>Golden feliz</span><small>🐾 MR. PATITAS</small></div></div>
+    </div>
+    <div class="g-item wide" data-cat="mascotas">
+      <img src="https://images.unsplash.com/photo-1601758064224-6349e4b0f7b1?w=600&q=80" alt="Gato en consulta" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-text"><span>También atendemos gatos</span><small>🐱 MR. PATITAS</small></div></div>
+    </div>
+    <div class="g-item normal" data-cat="clinica">
+      <img src="https://images.unsplash.com/photo-1588943211346-0908a1fb0b01?w=600&q=80" alt="Veterinario y perro" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-text"><span>Nuestro equipo</span><small>👨‍⚕️ MR. PATITAS</small></div></div>
+    </div>
+    <div class="g-item normal" data-cat="grooming">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80" alt="Perro bañado" loading="lazy">
+      <div class="g-overlay"><div class="g-overlay-text"><span>Baño y corte</span><small>✂️ MR. PATITAS</small></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose"><i class="fas fa-times"></i></button>
+  <button class="lb-nav lb-prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-nav lb-next" id="lbNext"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<div class="cta-band reveal">
+  <div class="cta-text">
+    <div class="tag">Agenda hoy</div>
+    <h2>¿Tu mascota merece lo mejor?</h2>
+    <p>Contáctanos y agenda tu cita ahora mismo.</p>
+  </div>
+  <div class="cta-btns">
+    <a href="https://wa.me/50672925751" class="btn-primary"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    <a href="tel:22620400" class="btn-phone"><i class="fas fa-phone"></i> 2262-0400</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <div class="f-logo"><div class="f-logo-paw">🐾</div>MR. PATITAS</div>
+      <p>Clínica veterinaria de confianza en San Pablo de Barva. Cuidamos a tu mascota como si fuera nuestra.</p>
+      <div class="f-socials">
+        <a href="https://www.instagram.com/clinica_veterinaria_mr.patitas/" target="_blank" class="f-soc"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/ClinicaveterinariaMr.Patitas/" target="_blank" class="f-soc"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/50672925751" target="_blank" class="f-soc"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="f-col"><h5>Servicios</h5><ul><li><a href="servicios.html">Cirugía</a></li><li><a href="servicios.html">Laboratorio</a></li><li><a href="servicios.html">Grooming</a></li><li><a href="servicios.html">Pet Shop</a></li></ul></div>
+    <div class="f-col"><h5>Clínica</h5><ul><li><a href="index.html">Inicio</a></li><li><a href="galeria.html">Galería</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+    <div class="f-col"><h5>Contacto</h5>
+      <div class="f-contact-row"><i class="fas fa-map-marker-alt"></i><span>San Pablo de Barva, camino a Puente Salas</span></div>
+      <div class="f-contact-row"><i class="fas fa-phone"></i><span>2262-0400</span></div>
+      <div class="f-contact-row"><i class="fab fa-whatsapp"></i><span>+506 7292-5751</span></div>
+      <div class="f-contact-row"><i class="fas fa-clock"></i><span>Lun–Sáb 8AM–10PM<br>Dom 8AM–5PM</span></div>
+    </div>
+  </div>
+  <div class="footer-bot"><span>© 2026 MR Patitas. Todos los derechos reservados.</span><span>Hecho con 🐾 en Costa Rica</span></div>
+</footer>
+
+<div class="wa-float">
+  <div class="wa-tip">¡Escríbenos ahora!</div>
+  <a href="https://wa.me/50672925751" target="_blank"><div class="wa-bubble"><i class="fab fa-whatsapp"></i></div></a>
+</div>
+
+<div class="cookie" id="cookieBar">
+  <p>🍪 Usamos cookies para mejorar tu experiencia.</p>
+  <div class="cookie-btns"><button class="cookie-ok" onclick="cookieOK()">Aceptar</button><button class="cookie-no" onclick="cookieNo()">Rechazar</button></div>
+</div>
+
+<script>
+// Engine
+class Engine{constructor(){this.nav=document.getElementById('nav');this.cDot=document.getElementById('c-dot');this.cRing=document.getElementById('c-ring');this.mx=0;this.my=0;this.rx=0;this.ry=0;this.init();}
+init(){this.cursor();this.navScroll();this.reveal();this.bgPaws();this.cookieInit();this.touchPaws();}
+cursor(){document.addEventListener('mousemove',e=>{this.mx=e.clientX;this.my=e.clientY;this.cDot.style.left=e.clientX+'px';this.cDot.style.top=e.clientY+'px';});const lerp=(a,b,t)=>a+(b-a)*t;const tick=()=>{this.rx=lerp(this.rx,this.mx,.11);this.ry=lerp(this.ry,this.my,.11);this.cRing.style.left=this.rx+'px';this.cRing.style.top=this.ry+'px';requestAnimationFrame(tick);};tick();document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));});document.addEventListener('click',e=>{if(!e.target.closest('a')&&!e.target.closest('button')&&!e.target.closest('.g-item'))this.spawnPaw(e.clientX,e.clientY);});}
+navScroll(){const h=()=>this.nav.classList.toggle('stuck',window.scrollY>60);window.addEventListener('scroll',h,{passive:true});h();}
+reveal(){const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
+bgPaws(){const layer=document.getElementById('pawsLayer');for(let i=0;i<7;i++){const s=document.createElement('span');s.className='paw-bg';s.textContent='🐾';s.style.left=Math.random()*100+'%';s.style.animationDuration=(18+Math.random()*16)+'s';s.style.animationDelay=-(Math.random()*24)+'s';s.style.fontSize=(.9+Math.random()*1.2)+'rem';layer.appendChild(s);}}
+cookieInit(){if(!localStorage.getItem('patitas-cookie'))setTimeout(()=>document.getElementById('cookieBar').classList.add('show'),1800);}
+spawnPaw(x,y){const p=document.createElement('div');p.className='paw-part';p.textContent='🐾';p.style.setProperty('--r',(Math.random()*60-30)+'deg');p.style.left=x+'px';p.style.top=y+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),950);}
+touchPaws(){window.addEventListener('touchstart',e=>{[...e.touches].forEach(t=>this.spawnPaw(t.clientX,t.clientY));},{passive:true});}}
+
+// Gallery filters
+const filterBtns = document.querySelectorAll('.filter-btn');
+const items = document.querySelectorAll('.g-item');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    items.forEach(item => {
+      const show = f === 'all' || item.dataset.cat === f;
+      item.style.opacity = show ? '1' : '0';
+      item.style.transform = show ? 'scale(1)' : 'scale(0.8)';
+      item.style.display = show ? 'block' : 'none';
+      item.style.transition = 'opacity .4s, transform .4s';
+    });
+  });
+});
+
+// Lightbox
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+let lbImages = [];
+let lbIndex = 0;
+
+items.forEach((item, i) => {
+  item.addEventListener('click', () => {
+    lbImages = [...items].map(it => it.querySelector('img').src);
+    lbIndex = i;
+    lbImg.src = lbImages[lbIndex];
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+document.getElementById('lbClose').addEventListener('click', () => {
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+});
+document.getElementById('lbPrev').addEventListener('click', () => {
+  lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
+  lbImg.src = lbImages[lbIndex];
+});
+document.getElementById('lbNext').addEventListener('click', () => {
+  lbIndex = (lbIndex + 1) % lbImages.length;
+  lbImg.src = lbImages[lbIndex];
+});
+lb.addEventListener('click', e => { if(e.target === lb){ lb.classList.remove('open'); document.body.style.overflow = ''; }});
+document.addEventListener('keydown', e => {
+  if(!lb.classList.contains('open')) return;
+  if(e.key === 'Escape'){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  if(e.key === 'ArrowLeft'){ lbIndex = (lbIndex-1+lbImages.length)%lbImages.length; lbImg.src = lbImages[lbIndex]; }
+  if(e.key === 'ArrowRight'){ lbIndex = (lbIndex+1)%lbImages.length; lbImg.src = lbImages[lbIndex]; }
+});
+
+function cookieOK(){localStorage.setItem('patitas-cookie','1');document.getElementById('cookieBar').classList.remove('show');}
+function cookieNo(){localStorage.setItem('patitas-cookie','0');document.getElementById('cookieBar').classList.remove('show');}
+document.addEventListener('DOMContentLoaded',()=>new Engine());
+</script>
+</body>
+</html>

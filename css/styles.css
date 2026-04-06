@@ -1,0 +1,536 @@
+/* ================================================================
+   MR. PATITAS - CORE DESIGN SYSTEM v7.0
+   Estética: Veterinary Premium / Morado + Verde Menta
+================================================================ */
+
+/* ======================================================
+VARIABLES
+====================================================== */
+
+:root {
+
+--p-navy:#5a3ea6;
+--p-blue:#6b4fd6;
+--p-cyan:#27c7a8;
+--p-sky:#e9faf6;
+--p-white:#ffffff;
+
+--font-main:'Poppins', sans-serif;
+
+--text-dark:#2d2d2d;
+--text-light:#6b7280;
+
+--shadow-sm:0 2px 4px rgba(0,0,0,0.05);
+--shadow-md:0 10px 25px -5px rgba(90,62,166,0.15);
+--shadow-lg:0 20px 50px -10px rgba(90,62,166,0.25);
+
+--transition-smooth:all .5s cubic-bezier(.165,.84,.44,1);
+--ease-back:cubic-bezier(.175,.885,.32,1.275);
+
+}
+
+/* ======================================================
+RESET
+====================================================== */
+
+*,*::before,*::after{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-font-smoothing:antialiased;
+}
+
+/* ======================================================
+BODY + FONDO ANIMADO
+====================================================== */
+
+body{
+
+background:linear-gradient(-45deg,#ffffff,#e9faf6,#f4f1ff,#e9faf6);
+background-size:400% 400%;
+animation:fondoAnimado 18s ease infinite;
+
+color:var(--text-dark);
+font-family:var(--font-main);
+
+line-height:1.7;
+overflow-x:hidden;
+
+}
+
+/* animacion fondo */
+
+@keyframes fondoAnimado{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+/* ======================================================
+NAVBAR
+====================================================== */
+
+.header-nav{
+
+position:fixed;
+top:0;
+width:100%;
+
+z-index:9999;
+
+padding:25px 8%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(255,255,255,.85);
+
+backdrop-filter:blur(15px);
+
+border-bottom:1px solid rgba(90,62,166,.08);
+
+transition:var(--transition-smooth);
+
+}
+
+.header-nav.scrolled{
+
+padding:15px 8%;
+background:rgba(255,255,255,.98);
+
+box-shadow:var(--shadow-sm);
+
+}
+
+/* logo */
+
+.logo-brand{
+
+display:flex;
+align-items:center;
+gap:12px;
+
+text-decoration:none;
+
+}
+
+.logo-brand i{
+
+font-size:2.2rem;
+
+background:linear-gradient(135deg,var(--p-blue),var(--p-cyan));
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+.logo-brand span{
+
+font-size:1.6rem;
+font-weight:900;
+
+color:var(--p-navy);
+
+letter-spacing:-1px;
+
+}
+
+/* menu */
+
+.nav-menu{
+
+display:flex;
+gap:40px;
+list-style:none;
+
+}
+
+.nav-link{
+
+text-decoration:none;
+
+color:var(--p-navy);
+
+font-weight:600;
+
+font-size:.95rem;
+
+position:relative;
+
+}
+
+/* linea animada */
+
+.nav-link::after{
+
+content:"";
+
+position:absolute;
+
+width:0;
+height:3px;
+
+bottom:-5px;
+left:0;
+
+background:var(--p-cyan);
+
+transition:width .3s ease;
+
+}
+
+.nav-link:hover::after{
+width:100%;
+}
+
+/* ======================================================
+HERO
+====================================================== */
+
+.hero-container{
+
+height:100vh;
+
+padding:0 8%;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+align-items:center;
+
+gap:50px;
+
+background:linear-gradient(135deg,#ffffff 0%,var(--p-sky) 100%);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* luces suaves */
+
+.hero-container::before{
+
+content:"";
+
+position:absolute;
+
+top:-200px;
+left:-200px;
+
+width:600px;
+height:600px;
+
+background:radial-gradient(circle,#27c7a855,transparent 70%);
+
+animation:moveLight 14s linear infinite;
+
+}
+
+.hero-container::after{
+
+content:"";
+
+position:absolute;
+
+bottom:-200px;
+right:-200px;
+
+width:600px;
+height:600px;
+
+background:radial-gradient(circle,#6b4fd655,transparent 70%);
+
+animation:moveLight2 16s linear infinite;
+
+}
+
+@keyframes moveLight{
+
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+
+}
+
+@keyframes moveLight2{
+
+0%{transform:rotate(360deg);}
+100%{transform:rotate(0deg);}
+
+}
+
+/* texto */
+
+.hero-info{
+
+animation:fadeInUp 1s var(--ease-back);
+
+}
+
+.hero-title{
+
+font-size:clamp(3.5rem,8vw,5rem);
+
+color:var(--p-navy);
+
+line-height:1.1;
+
+font-weight:900;
+
+margin-bottom:30px;
+
+}
+
+.hero-title span{
+color:var(--p-blue);
+}
+
+.hero-desc{
+
+font-size:1.05rem;
+
+color:var(--text-light);
+
+margin-bottom:35px;
+
+max-width:520px;
+
+}
+
+/* botones */
+
+.btn-main {
+    position: relative;     /* Necesario para que el brillo no se salga */
+    overflow: hidden;       /* Corta el brillo en los bordes redondeados */
+    display: inline-block;
+    padding: 20px 45px;
+    background: linear-gradient(135deg, var(--p-blue), var(--p-cyan));
+    color: white;
+    text-decoration: none;
+    border-radius: 15px;
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-main:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-main:active {
+    transform: translateY(-2px) scale(0.98); /* Efecto de pulsación */
+}
+
+/* Efecto de brillo sutil al pasar el mouse */
+.btn-main::before {
+    content: '';
+    position: absolute;
+    top: 0; 
+    left: -100%;
+    width: 50%; 
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: 0.5s;
+}
+
+.btn-main:hover::before {
+    left: 150%;
+}
+
+/* ======================================================
+SERVICIOS
+====================================================== */
+
+.services-section{
+
+padding:120px 8%;
+
+background:var(--p-sky);
+
+text-align:center;
+
+}
+
+.section-title{
+
+font-size:3rem;
+
+font-weight:900;
+
+color:var(--p-navy);
+
+margin-bottom:20px;
+
+}
+
+.section-sub{
+
+color:var(--text-light);
+
+max-width:600px;
+
+margin:auto;
+
+margin-bottom:70px;
+
+}
+
+.services-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:40px;
+
+}
+
+/* tarjetas */
+
+.service-card {
+    /* ... tus estilos actuales ... */
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.service-card::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:5px;
+
+background:linear-gradient(90deg,var(--p-blue),var(--p-cyan));
+
+}
+
+.service-card:hover{
+
+transform:translateY(-12px);
+
+box-shadow:var(--shadow-lg);
+
+}
+
+/* iconos */
+
+.service-icon{
+
+width:70px;
+height:70px;
+
+margin:auto;
+margin-bottom:25px;
+
+border-radius:20px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:linear-gradient(135deg,var(--p-blue),var(--p-cyan));
+
+color:white;
+
+font-size:28px;
+
+}
+
+/* ======================================================
+PATITAS FLOTANDO
+====================================================== */
+
+.paw-particle{
+
+position:fixed;
+
+pointer-events:none;
+
+z-index:10000;
+
+font-size:45px;
+
+color:var(--p-cyan);
+
+will-change:transform,opacity;
+
+animation:pawBirth .9s cubic-bezier(.2,.8,.2,1) forwards;
+
+}
+
+@keyframes pawBirth{
+
+0%{
+transform:translate(-50%,-50%) scale(0);
+opacity:0;
+}
+
+30%{
+transform:translate(-50%,-50%) scale(1.3);
+opacity:1;
+}
+
+100%{
+transform:translate(-50%,-180%) scale(1.8);
+opacity:0;
+}
+
+}
+
+/* ======================================================
+ANIMACIONES
+====================================================== */
+
+@keyframes fadeInUp{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes floatImage{
+
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-25px);}
+
+}
+
+.reveal{
+
+opacity:0;
+
+transform:translateY(40px);
+
+transition:all .8s ease;
+
+}
+
+.reveal.active{
+
+opacity:1;
+
+transform:translateY(0);
+
+}

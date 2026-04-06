@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR. PATITAS | Clínica Veterinaria · San Pablo de Barva</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --ink:       #0e0c1a;
+  --deep:      #1a1040;
+  --plum:      #3d2080;
+  --violet:    #6040c8;
+  --orchid:    #9b6ef3;
+  --mint:      #1fd4a4;
+  --mint-glow: rgba(31,212,164,.35);
+  --foam:      #e8fff8;
+  --cream:     #fafaf7;
+  --sand:      #f2ede5;
+  --muted:     #7c7a8c;
+
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 32px;
+  --r-xl: 48px;
+
+  --ease-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-back:   cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+  --shadow-card:  0 2px 4px rgba(14,12,26,.04), 0 16px 40px rgba(14,12,26,.10);
+  --shadow-lg:    0 30px 80px rgba(14,12,26,.18);
+  --shadow-glow:  0 0 50px rgba(31,212,164,.40), 0 0 100px rgba(31,212,164,.15);
+  --shadow-plum:  0 20px 60px rgba(96,64,200,.30);
+}
+
+/* ═══════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ═══════════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════════ */
+#c-dot, #c-ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform .1s;
+}
+#c-dot {
+  width: 7px; height: 7px;
+  background: var(--mint);
+  transition: width .2s, height .2s, background .2s;
+}
+#c-ring {
+  width: 38px; height: 38px;
+  border: 1.5px solid rgba(96,64,200,.5);
+  transition: width .4s var(--ease-expo), height .4s var(--ease-expo), border-color .4s, background .4s;
+}
+.cursor-hover #c-dot   { width: 10px; height: 10px; background: var(--orchid); }
+.cursor-hover #c-ring  { width: 58px; height: 58px; border-color: var(--mint); background: rgba(31,212,164,.07); }
+
+/* ═══════════════════════════════════════════
+   PAWS LAYER
+═══════════════════════════════════════════ */
+.paws-layer {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.paw-bg {
+  position: absolute;
+  opacity: 0;
+  animation: risePaw linear infinite;
+  user-select: none;
+}
+@keyframes risePaw {
+  0%   { transform: translateY(105vh) rotate(0deg) scale(.6); opacity: 0; }
+  8%   { opacity: .07; }
+  92%  { opacity: .07; }
+  100% { transform: translateY(-15vh) rotate(600deg) scale(1); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+.nav {
+  position: fixed; top: 0; inset-inline: 0;
+  z-index: 9000;
+  padding: 26px 6%;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all .6s var(--ease-expo);
+}
+.nav.stuck {
+  padding: 14px 6%;
+  background: rgba(250,250,247,.93);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 1px 0 rgba(14,12,26,.06), 0 6px 24px rgba(14,12,26,.04);
+}
+
+.brand {
+  display: flex; align-items: center; gap: 11px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.45rem;
+  color: white;
+  letter-spacing: -.3px;
+  transition: color .4s;
+}
+.nav.stuck .brand { color: var(--deep); }
+.brand-paw {
+  width: 40px; height: 40px;
+  background: var(--mint);
+  border-radius: 12px;
+  display: grid; place-items: center;
+  font-size: 1.2rem;
+  transition: transform .4s var(--ease-spring);
+}
+.brand:hover .brand-paw { transform: rotate(-12deg) scale(1.1); }
+
+.nav-links {
+  display: flex; gap: 38px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: .88rem;
+  font-weight: 500;
+  color: rgba(255,255,255,.75);
+  letter-spacing: .02em;
+  position: relative;
+  transition: color .3s;
+}
+.nav.stuck .nav-links a { color: var(--muted); }
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -5px; left: 0;
+  width: 0; height: 2px;
+  background: var(--mint);
+  border-radius: 2px;
+  transition: width .35s var(--ease-expo);
+}
+.nav-links a:hover { color: white; }
+.nav.stuck .nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--mint);
+  color: var(--deep) !important;
+  font-weight: 700 !important;
+  font-size: .84rem !important;
+  padding: 10px 22px;
+  border-radius: 50px;
+  letter-spacing: .02em;
+  transition: transform .4s var(--ease-spring), box-shadow .4s !important;
+}
+.nav-btn::after { display: none !important; }
+.nav-btn:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+  box-shadow: var(--shadow-glow) !important;
+  color: var(--deep) !important;
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 130px 6% 90px;
+  overflow: hidden;
+  background: var(--deep);
+}
+
+/* Gradient mesh background */
+.hero-mesh {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 70% at 10% 20%, rgba(96,64,200,.6) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% 80%, rgba(31,212,164,.25) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 55% 50%, rgba(61,32,128,.5) 0%, transparent 65%),
+    var(--deep);
+  z-index: 0;
+}
+
+/* Grain overlay */
+.hero-grain {
+  position: absolute; inset: 0; z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: .8;
+}
+
+.hero-video {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-video video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: .12;
+  filter: saturate(0);
+  mix-blend-mode: luminosity;
+}
+
+/* Orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 1;
+  animation: drift ease-in-out infinite alternate;
+}
+.orb-a { width: 600px; height: 600px; background: rgba(31,212,164,.18); top: -150px; right: -100px; animation-duration: 22s; }
+.orb-b { width: 450px; height: 450px; background: rgba(155,110,243,.2); bottom: -120px; left: -80px; animation-duration: 28s; animation-delay: -8s; }
+.orb-c { width: 280px; height: 280px; background: rgba(31,212,164,.1); top: 35%; left: 55%; animation-duration: 18s; animation-delay: -14s; }
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(24px, -32px) scale(1.08); }
+}
+
+/* Horizontal marquee behind title */
+.hero-ticker {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  overflow: hidden;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.ticker-track {
+  display: flex; gap: 0;
+  width: max-content;
+  animation: tickerScroll 30s linear infinite;
+}
+.ticker-item {
+  white-space: nowrap;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: .8rem;
+  color: rgba(255,255,255,.18);
+  padding: 0 40px;
+  letter-spacing: .06em;
+}
+.ticker-sep { color: var(--mint); opacity: .4; }
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.hero-inner {
+  position: relative; z-index: 3;
+  max-width: 860px;
+  animation: fadeUp 1.2s var(--ease-expo) both;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(10px);
+  padding: 8px 20px;
+  border-radius: 50px;
+  color: rgba(255,255,255,.7);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.eyebrow-dot {
+  width: 6px; height: 6px;
+  background: var(--mint);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 9vw, 6.5rem);
+  font-weight: 900;
+  color: white;
+  line-height: 1.02;
+  letter-spacing: -2.5px;
+  margin-bottom: 26px;
+  animation: fadeUp 1.2s .1s var(--ease-expo) both;
+}
+.hero-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--mint), #a8f0df);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.08rem;
+  color: rgba(255,255,255,.55);
+  max-width: 530px;
+  margin: 0 auto 44px;
+  line-height: 1.85;
+  font-weight: 300;
+  animation: fadeUp 1.2s .2s var(--ease-expo) both;
+}
+
+.hero-ctas {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 1.2s .3s var(--ease-expo) both;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--mint);
+  color: var(--deep);
+  font-weight: 700;
+  font-size: .9rem;
+  padding: 16px 36px;
+  border-radius: 50px;
+  border: none; cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: transform .5s var(--ease-spring), box-shadow .5s;
+  letter-spacing: .02em;
+}
+.btn-primary:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-glow);
+  color: var(--deep);
+}
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+  transform: translateX(-100%);
+  transition: transform .7s;
+}
+.btn-primary:hover::after { transform: translateX(100%); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 9px;
+  border: 1.5px solid rgba(255,255,255,.22);
+  color: rgba(255,255,255,.8);
+  font-weight: 500;
+  font-size: .9rem;
+  padding: 15px 32px;
+  border-radius: 50px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color .3s, background .3s, transform .4s var(--ease-spring), color .3s;
+}
+.btn-outline:hover {
+  border-color: var(--mint);
+  background: rgba(31,212,164,.08);
+  transform: translateY(-3px);
+  color: white;
+}
+
+/* Hero stats bar */
+.hero-stats {
+  display: flex; justify-content: center; align-items: center; gap: 0;
+  margin-top: 72px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  backdrop-filter: blur(16px);
+  border-radius: var(--r-lg);
+  padding: 28px 48px;
+  animation: fadeUp 1.2s .45s var(--ease-expo) both;
+}
+.stat {
+  text-align: center;
+  padding: 0 40px;
+  position: relative;
+}
+.stat + .stat::before {
+  content: '';
+  position: absolute; left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 1px; height: 36px;
+  background: rgba(255,255,255,.12);
+}
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.stat-n sup { font-size: 1rem; color: var(--mint); font-family: 'Outfit', sans-serif; }
+.stat-l {
+  font-size: .72rem;
+  color: rgba(255,255,255,.4);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* scroll cue */
+.scroll-cue {
+  position: absolute; bottom: 80px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: rgba(255,255,255,.3);
+  font-size: .68rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  animation: fadeUp 1s .8s both;
+}
+.scroll-cue-line {
+  width: 1px; height: 52px;
+  background: linear-gradient(to bottom, rgba(255,255,255,.4), transparent);
+  animation: lineGrow 2.5s ease-in-out infinite;
+}
+@keyframes lineGrow {
+  0%, 100% { transform: scaleY(1); opacity: .4; }
+  50%  { transform: scaleY(1.3); opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION UTILITIES
+═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity .9s var(--ease-expo), transform .9s var(--ease-expo);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 14px;
+}
+.tag::before {
+  content: '';
+  width: 22px; height: 2px;
+  background: var(--mint);
+  border-radius: 2px;
+}
+
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 900;
+  color: var(--deep);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+.services {
+  padding: 130px 6% 100px;
+  background: var(--cream);
+}
+.services-hd {
+  max-width: 580px;
+  margin-bottom: 72px;
+}
+.services-hd p {
+  color: var(--muted);
+  margin-top: 14px;
+  font-size: .95rem;
+  line-height: 1.75;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.svc-card {
+  background: white;
+  border-radius: var(--r-lg);
+  padding: 44px 38px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(14,12,26,.06);
+  box-shadow: var(--shadow-card);
+  transition: transform .6s var(--ease-expo), box-shadow .6s, border-color .6s;
+  cursor: pointer;
+}
+.svc-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--mint));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .6s var(--ease-expo);
+}
+.svc-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 40px 80px rgba(14,12,26,.14);
+  border-color: rgba(96,64,200,.1);
+}
+.svc-card:hover::before { transform: scaleX(1); }
+
+/* Large card */
+.svc-card.large {
+  grid-column: span 2;
+  background: linear-gradient(135deg, var(--deep) 0%, var(--plum) 100%);
+  border: none;
+  color: white;
+}
+.svc-card.large .svc-title { color: white; }
+.svc-card.large .svc-body  { color: rgba(255,255,255,.6); }
+.svc-card.large .svc-link  { color: var(--mint); }
+.svc-card.large .svc-icon  { background: rgba(255,255,255,.1); color: var(--mint); }
+.svc-card.large::before {
+  background: linear-gradient(90deg, var(--mint), rgba(255,255,255,.3));
+}
+.svc-deco {
+  position: absolute;
+  font-size: 120px;
+  right: 30px; bottom: -15px;
+  opacity: .06;
+  transform: rotate(-15deg);
+  pointer-events: none;
+  transition: transform .6s var(--ease-expo), opacity .6s;
+}
+.svc-card:hover .svc-deco { transform: rotate(-5deg) scale(1.1); opacity: .1; }
+
+.svc-icon {
+  width: 60px; height: 60px;
+  border-radius: 16px;
+  background: var(--foam);
+  color: var(--violet);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 26px;
+  transition: transform .5s var(--ease-spring), background .5s, color .5s;
+}
+.svc-card:not(.large):hover .svc-icon {
+  transform: scale(1.1) rotate(-6deg);
+  background: linear-gradient(135deg, var(--violet), var(--mint));
+  color: white;
+}
+
+.svc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--deep);
+  margin-bottom: 12px;
+}
+.svc-body {
+  font-size: .88rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.svc-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 22px;
+  font-size: .83rem;
+  font-weight: 600;
+  color: var(--violet);
+  transition: gap .3s, color .3s;
+}
+.svc-link:hover { gap: 12px; color: var(--mint); }
+
+/* ═══════════════════════════════════════════
+   WHY US
+═══════════════════════════════════════════ */
+.why {
+  padding: 120px 6%;
+  background: var(--sand);
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.why-visual { position: relative; }
+.why-photo {
+  width: 100%; height: 540px;
+  object-fit: cover;
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Floating pill badges */
+.badge {
+  position: absolute;
+  background: white;
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-card);
+  display: flex; align-items: center; gap: 13px;
+  animation: floatBadge ease-in-out infinite alternate;
+}
+.badge-a { bottom: -28px; left: -28px; animation-duration: 5s; }
+.badge-b { top: 36px; right: -32px; animation-duration: 6.5s; animation-delay: -2s; }
+@keyframes floatBadge {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-12px); }
+}
+.badge-emoji { font-size: 2rem; }
+.badge-info strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--deep);
+  line-height: 1;
+}
+.badge-info small { font-size: .72rem; color: var(--muted); }
+
+/* Image overlay text */
+.why-overlay {
+  position: absolute;
+  inset-inline: 0; bottom: 0;
+  background: linear-gradient(to top, rgba(14,12,26,.7) 0%, transparent 100%);
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  padding: 32px 28px 28px;
+  display: flex; align-items: flex-end;
+}
+.why-overlay span {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,.75);
+}
+
+.why-content { }
+.why-content .sec-title { margin-bottom: 18px; }
+.why-lead {
+  color: var(--muted);
+  line-height: 1.85;
+  font-size: .95rem;
+  margin-bottom: 36px;
+}
+
+.features {
+  display: flex; flex-direction: column; gap: 14px;
+  margin-bottom: 42px;
+}
+.feat {
+  display: flex; align-items: flex-start; gap: 15px;
+  padding: 18px 20px;
+  background: white;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(14,12,26,.05);
+  transition: transform .4s var(--ease-spring), box-shadow .4s;
+}
+.feat:hover { transform: translateX(8px); box-shadow: var(--shadow-card); }
+.feat-ico {
+  width: 42px; height: 42px;
+  border-radius: 11px;
+  background: var(--foam);
+  color: var(--violet);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: background .4s, color .4s;
+}
+.feat:hover .feat-ico { background: var(--mint); color: var(--deep); }
+.feat strong { display: block; font-size: .9rem; font-weight: 600; color: var(--deep); margin-bottom: 2px; }
+.feat span   { font-size: .82rem; color: var(--muted); }
+
+/* ═══════════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════════ */
+.reviews {
+  padding: 120px 6% 80px;
+  overflow: hidden;
+}
+.reviews-hd {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.reviews-hd .sec-title { margin-bottom: 18px; }
+
+.rating-bar {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--deep);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: .85rem;
+  font-weight: 500;
+}
+.stars-gold { color: #ffd700; letter-spacing: 2px; font-size: 1rem; }
+
+.track-wrap { overflow: hidden; }
+.r-track {
+  display: flex; gap: 22px;
+  width: max-content;
+  animation: scrollRev 42s linear infinite;
+}
+.r-track:hover { animation-play-state: paused; }
+@keyframes scrollRev {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.r-card {
+  min-width: 330px; max-width: 330px;
+  background: white;
+  border-radius: var(--r-lg);
+  padding: 34px 30px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(14,12,26,.05);
+  flex-shrink: 0;
+  transition: transform .5s var(--ease-expo);
+}
+.r-card:hover { transform: translateY(-8px); }
+
+.r-stars { color: #ffd700; font-size: .88rem; letter-spacing: 2px; margin-bottom: 18px; }
+.r-text {
+  font-size: .92rem;
+  color: var(--ink);
+  line-height: 1.72;
+  font-style: italic;
+  margin-bottom: 22px;
+}
+.r-author { display: flex; align-items: center; gap: 12px; }
+.r-ava {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet), var(--mint));
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: .85rem;
+  flex-shrink: 0;
+}
+.r-name { font-size: .88rem; font-weight: 600; color: var(--deep); }
+.r-date { font-size: .74rem; color: var(--muted); }
+
+.reviews-action {
+  text-align: center;
+  margin-top: 52px;
+}
+
+/* ═══════════════════════════════════════════
+   CTA BAND
+═══════════════════════════════════════════ */
+.cta-band {
+  margin: 0 6% 90px;
+  background: linear-gradient(130deg, var(--deep) 0%, var(--plum) 60%, #1a3570 100%);
+  border-radius: var(--r-xl);
+  padding: 80px 80px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 48px;
+  position: relative;
+  overflow: hidden;
+}
+/* decorative big paw */
+.cta-band::after {
+  content: '🐾';
+  position: absolute;
+  font-size: 220px;
+  right: -20px; bottom: -50px;
+  opacity: .05;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+/* shimmer band */
+.cta-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(31,212,164,.07) 50%, transparent 70%);
+  animation: shimmer 6s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50%       { transform: translateX(100%); }
+}
+
+.cta-text { position: relative; }
+.cta-text .tag { color: rgba(255,255,255,.5); }
+.cta-text .tag::before { background: rgba(255,255,255,.3); }
+.cta-text .sec-title { color: white; font-size: 2.3rem; }
+.cta-text p { color: rgba(255,255,255,.55); font-size: .9rem; margin-top: 12px; }
+
+.cta-btns {
+  position: relative;
+  display: flex; flex-direction: column; gap: 12px;
+  flex-shrink: 0;
+}
+.btn-phone {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  border: 1.5px solid rgba(255,255,255,.22);
+  color: rgba(255,255,255,.8);
+  font-weight: 500;
+  font-size: .88rem;
+  padding: 14px 30px;
+  border-radius: 50px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color .3s, background .3s, transform .4s var(--ease-spring);
+}
+.btn-phone:hover {
+  border-color: var(--mint);
+  background: rgba(31,212,164,.1);
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,.55);
+  padding: 80px 6% 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+  gap: 52px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  margin-bottom: 36px;
+}
+
+.f-brand { }
+.f-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: white;
+  margin-bottom: 16px;
+}
+.f-logo-paw {
+  width: 36px; height: 36px;
+  background: var(--mint);
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 1.1rem;
+}
+.f-brand p { font-size: .87rem; line-height: 1.75; max-width: 250px; }
+.f-socials { display: flex; gap: 10px; margin-top: 26px; }
+.f-soc {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  border: 1px solid rgba(255,255,255,.12);
+  display: grid; place-items: center;
+  color: rgba(255,255,255,.6);
+  font-size: .95rem;
+  transition: background .3s, border-color .3s, color .3s, transform .4s var(--ease-spring);
+}
+.f-soc:hover {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--deep);
+  transform: translateY(-3px);
+}
+
+.f-col h5 {
+  font-family: 'Playfair Display', serif;
+  font-size: .98rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 22px;
+}
+.f-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.f-col ul a {
+  font-size: .86rem;
+  color: rgba(255,255,255,.45);
+  transition: color .3s, padding-left .3s;
+}
+.f-col ul a:hover { color: var(--mint); padding-left: 5px; }
+.f-contact-row {
+  display: flex; gap: 10px;
+  font-size: .86rem;
+  margin-bottom: 13px;
+}
+.f-contact-row i { color: var(--mint); margin-top: 2px; flex-shrink: 0; width: 14px; }
+
+.footer-bot {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .78rem; opacity: .35;
+  flex-wrap: wrap; gap: 10px;
+}
+
+/* ═══════════════════════════════════════════
+   WHATSAPP FLOAT
+═══════════════════════════════════════════ */
+.wa-float {
+  position: fixed; bottom: 30px; right: 30px;
+  z-index: 8000;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+}
+.wa-tip {
+  background: white;
+  color: var(--deep);
+  font-size: .82rem;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 9px;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: all .35s var(--ease-expo);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.wa-float:hover .wa-tip { opacity: 1; transform: translateX(0); }
+.wa-bubble {
+  width: 60px; height: 60px;
+  background: #25d366;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: white;
+  font-size: 1.65rem;
+  box-shadow: 0 10px 36px rgba(37,211,102,.45);
+  transition: transform .5s var(--ease-spring), box-shadow .5s;
+}
+.wa-float:hover .wa-bubble {
+  transform: scale(1.12) rotate(-10deg);
+  box-shadow: 0 16px 50px rgba(37,211,102,.6);
+}
+
+/* ═══════════════════════════════════════════
+   COOKIE BAR
+═══════════════════════════════════════════ */
+.cookie {
+  position: fixed; bottom: 0; inset-inline: 0;
+  z-index: 9500;
+  background: var(--deep);
+  padding: 18px 6%;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  flex-wrap: wrap;
+  border-top: 2px solid var(--mint);
+  transform: translateY(100%);
+  transition: transform .55s var(--ease-expo);
+}
+.cookie.show { transform: translateY(0); }
+.cookie p { font-size: .84rem; color: rgba(255,255,255,.65); }
+.cookie-btns { display: flex; gap: 10px; flex-shrink: 0; }
+.cookie-ok {
+  background: var(--mint); color: var(--deep);
+  border: none; padding: 10px 24px;
+  border-radius: 8px; font-weight: 700;
+  font-size: .83rem; cursor: pointer;
+  transition: transform .3s var(--ease-spring);
+}
+.cookie-ok:hover { transform: scale(1.05); }
+.cookie-no {
+  background: transparent; color: rgba(255,255,255,.4);
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 10px 20px; border-radius: 8px;
+  font-size: .83rem; cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════
+   PAW PARTICLES
+═══════════════════════════════════════════ */
+.paw-part {
+  position: fixed; pointer-events: none;
+  z-index: 99997; font-size: 2rem;
+  opacity: 0;
+  animation: pawPop .9s var(--ease-expo) forwards;
+}
+@keyframes pawPop {
+  0%   { transform: translate(-50%,-50%) scale(0) rotate(var(--r)); opacity: 0; }
+  28%  { opacity: 1; transform: translate(-50%,-50%) scale(1.3) rotate(var(--r)); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% - 100px)) scale(.7) rotate(var(--r)); }
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .svc-card.large { grid-column: span 2; }
+  .why { grid-template-columns: 1fr; gap: 56px; }
+  .cta-band { flex-direction: column; text-align: center; padding: 56px 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { flex-wrap: wrap; gap: 0; }
+  .stat { padding: 16px 28px; }
+  .nav-links li:not(:last-child) { display: none; }
+}
+
+@media (max-width: 640px) {
+  .nav { padding: 16px 5%; }
+  .hero { padding: 120px 5% 80px; }
+  .services, .reviews { padding: 80px 5%; }
+  .why { padding: 80px 5%; }
+  .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+  .cta-band { margin: 0 5% 70px; padding: 50px 28px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .svc-card.large { grid-column: span 1; }
+  .badge-b { display: none; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="c-dot"></div>
+<div id="c-ring"></div>
+
+<!-- FLOATING PAWS BG -->
+<div class="paws-layer" id="pawsLayer"></div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="nav" id="nav">
+  <a href="#inicio" class="brand">
+    <div class="brand-paw">🐾</div>
+    MR. PATITAS
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+    <li><a href="https://wa.me/50672925751" class="nav-btn"><i class="fab fa-whatsapp"></i> Agendar cita</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="inicio">
+  <div class="hero-mesh"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-video">
+    <video autoplay muted loop playsinline>
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-happy-dog-at-the-park-exploring-around-42721-large.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="orb orb-c"></div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-dot"></div>
+      Clínica Certificada · San Pablo de Barva · Costa Rica
+    </div>
+
+    <h1 class="hero-title">
+      El mejor cuidado<br>para tu <em>mejor amigo</em>
+    </h1>
+
+    <p class="hero-sub">
+      Veterinaria con especialistas certificados, tecnología de vanguardia y el amor que tu mascota merece. Abiertos hasta las 10PM.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="https://wa.me/50672925751" class="btn-primary">
+        <i class="fab fa-whatsapp"></i> Agendar cita ahora
+      </a>
+      <a href="#servicios" class="btn-outline">
+        Ver servicios <i class="fas fa-arrow-down"></i>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-n">4.6<sup>★</sup></div>
+        <div class="stat-l">Google Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">68<sup>+</sup></div>
+        <div class="stat-l">Reseñas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">10<sup>+</sup></div>
+        <div class="stat-l">Años de exp.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n" style="font-size:1.6rem; letter-spacing:-0.5px;">Lun–Sáb</div>
+        <div class="stat-l">8AM – 10PM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Explorar</span>
+    <div class="scroll-cue-line"></div>
+  </div>
+
+  <div class="hero-ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Cirugía veterinaria <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Laboratorio clínico <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Grooming premium <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Vacunación <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Diagnóstico por imagen <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Medicina preventiva <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Farmacia veterinaria <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Hospedaje & Guardería <span class="ticker-sep">✦</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Cirugía veterinaria <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Laboratorio clínico <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Grooming premium <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Vacunación <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Diagnóstico por imagen <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Medicina preventiva <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Farmacia veterinaria <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Hospedaje & Guardería <span class="ticker-sep">✦</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="services" id="servicios">
+  <div class="services-hd reveal">
+    <div class="tag">Nuestros servicios</div>
+    <h2 class="sec-title">Todo lo que tu mascota necesita en un solo lugar</h2>
+    <p>Atención integral con tecnología moderna y el calor humano que hace la diferencia.</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- Large featured card -->
+    <div class="svc-card large reveal">
+      <div class="svc-deco">🏥</div>
+      <div class="svc-icon"><i class="fas fa-stethoscope"></i></div>
+      <div class="svc-title">Cirugía & Anestesia Inhalatoria</div>
+      <p class="svc-body">Procedimientos quirúrgicos de alta precisión con monitoreo constante y anestesia inhalatoria de última generación. La seguridad de tu mascota es nuestra prioridad.</p>
+      <a href="servicios.html" class="svc-link">Ver todos los servicios <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="svc-card reveal" style="transition-delay:.07s">
+      <div class="svc-icon"><i class="fas fa-microscope"></i></div>
+      <div class="svc-title">Laboratorio Clínico</div>
+      <p class="svc-body">Diagnósticos rápidos y precisos. Resultados el mismo día para tomar las mejores decisiones.</p>
+      <a href="servicios.html" class="svc-link">Más info <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="svc-card reveal" style="transition-delay:.14s">
+      <div class="svc-icon"><i class="fas fa-paw"></i></div>
+      <div class="svc-title">Grooming Premium</div>
+      <p class="svc-body">Baño, corte, limpieza de oídos y cuidado completo. Tu mascota luce y huele increíble.</p>
+      <a href="servicios.html" class="svc-link">Más info <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="svc-card reveal" style="transition-delay:.21s">
+      <div class="svc-icon"><i class="fas fa-syringe"></i></div>
+      <div class="svc-title">Vacunación</div>
+      <p class="svc-body">Planes personalizados según edad y raza. Con carné de vacunación incluido.</p>
+      <a href="servicios.html" class="svc-link">Más info <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="svc-card reveal" style="transition-delay:.28s">
+      <div class="svc-icon"><i class="fas fa-x-ray"></i></div>
+      <div class="svc-title">Diagnóstico por Imagen</div>
+      <p class="svc-body">Radiografías y ultrasonidos para diagnósticos internos. Detectamos lo invisible.</p>
+      <a href="servicios.html" class="svc-link">Más info <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="svc-card reveal" style="transition-delay:.35s">
+      <div class="svc-icon"><i class="fas fa-house-heart"></i></div>
+      <div class="svc-title">Hospedaje & Pet Shop</div>
+      <p class="svc-body">Guardería segura y tienda con todo para el bienestar de tu compañero.</p>
+      <a href="servicios.html" class="svc-link">Más info <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section class="why" id="nosotros">
+  <div class="why-visual reveal">
+    <img class="why-photo" src="https://images.unsplash.com/photo-1588943211346-0908a1fb0b01?w=900&q=80" alt="Veterinario con perro en MR. PATITAS">
+    <div class="why-overlay">
+      <span>"Tu mascota es parte de nuestra familia."</span>
+    </div>
+    <div class="badge badge-a">
+      <div class="badge-emoji">⭐</div>
+      <div class="badge-info">
+        <strong>4.6 / 5</strong>
+        <small>68 reseñas en Google</small>
+      </div>
+    </div>
+    <div class="badge badge-b">
+      <div class="badge-emoji">🏥</div>
+      <div class="badge-info">
+        <strong>Certificados</strong>
+        <small>Especialistas veterinarios</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="why-content reveal">
+    <div class="tag">¿Por qué elegirnos?</div>
+    <h2 class="sec-title">La clínica que tu mascota merece</h2>
+    <p class="why-lead">En MR. PATITAS combinamos experiencia clínica con equipamiento de vanguardia y un equipo que genuinamente ama a los animales. Más de 10 años cuidando familias en Barva.</p>
+
+    <div class="features">
+      <div class="feat">
+        <div class="feat-ico"><i class="fas fa-bolt"></i></div>
+        <div>
+          <strong>Atención rápida y prioritaria</strong>
+          <span>Sin largas esperas. Citas disponibles el mismo día.</span>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><i class="fas fa-award"></i></div>
+        <div>
+          <strong>Profesionales certificados</strong>
+          <span>Médicos veterinarios con especialización y años de práctica.</span>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><i class="fas fa-microscope"></i></div>
+        <div>
+          <strong>Tecnología veterinaria moderna</strong>
+          <span>Equipos de diagnóstico de última generación.</span>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><i class="fas fa-clock"></i></div>
+        <div>
+          <strong>Horario amplio todos los días</strong>
+          <span>Lun–Sáb 8AM–10PM · Dom 8AM–5PM</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/50672925751" class="btn-primary">
+      <i class="fab fa-whatsapp"></i> Contactar ahora
+    </a>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section class="reviews" id="opiniones">
+  <div class="reviews-hd reveal">
+    <div class="tag">Testimonios</div>
+    <h2 class="sec-title">Lo que dicen quienes confían en nosotros</h2>
+    <div class="rating-bar">
+      <span class="stars-gold">★★★★★</span>
+      4.6 en Google · 68 reseñas verificadas
+    </div>
+  </div>
+
+  <div class="track-wrap">
+    <div class="r-track">
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"He visitado varias clínicas en Barva y esta es sin duda la mejor. El trato hacia los animales es increíble."</p>
+        <div class="r-author">
+          <div class="r-ava">JC</div>
+          <div><div class="r-name">Jennifer Castro</div><div class="r-date">Hace 2 semanas</div></div>
+        </div>
+      </div>
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"La atención y el amor que tienen hacia los animales me encanta. Mi perrito siempre sale feliz de aquí."</p>
+        <div class="r-author">
+          <div class="r-ava">AU</div>
+          <div><div class="r-name">Alexa Umaña</div><div class="r-date">Hace 1 mes</div></div>
+        </div>
+      </div>
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"El mejor servicio de la zona. Rápidos, profesionales y muy amables. Los recomiendo al 100%."</p>
+        <div class="r-author">
+          <div class="r-ava">AD</div>
+          <div><div class="r-name">AD DA</div><div class="r-date">Hace 3 semanas</div></div>
+        </div>
+      </div>
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"Mi gata necesitaba cirugía urgente y me atendieron de inmediato. Profesionalismo total. ¡Gracias!"</p>
+        <div class="r-author">
+          <div class="r-ava">MP</div>
+          <div><div class="r-name">María Pérez</div><div class="r-date">Hace 2 meses</div></div>
+        </div>
+      </div>
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"Precios justos y servicio de primera. Mi mascota está en las mejores manos en esta clínica."</p>
+        <div class="r-author">
+          <div class="r-ava">CR</div>
+          <div><div class="r-name">Carlos Rodríguez</div><div class="r-date">Hace 1 mes</div></div>
+        </div>
+      </div>
+      <!-- duplicates for loop -->
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"He visitado varias clínicas en Barva y esta es sin duda la mejor. El trato hacia los animales es increíble."</p>
+        <div class="r-author">
+          <div class="r-ava">JC</div>
+          <div><div class="r-name">Jennifer Castro</div><div class="r-date">Hace 2 semanas</div></div>
+        </div>
+      </div>
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"La atención y el amor que tienen hacia los animales me encanta. Mi perrito siempre sale feliz de aquí."</p>
+        <div class="r-author">
+          <div class="r-ava">AU</div>
+          <div><div class="r-name">Alexa Umaña</div><div class="r-date">Hace 1 mes</div></div>
+        </div>
+      </div>
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"El mejor servicio de la zona. Rápidos, profesionales y muy amables. Los recomiendo al 100%."</p>
+        <div class="r-author">
+          <div class="r-ava">AD</div>
+          <div><div class="r-name">AD DA</div><div class="r-date">Hace 3 semanas</div></div>
+        </div>
+      </div>
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"Mi gata necesitaba cirugía urgente y me atendieron de inmediato. Profesionalismo total. ¡Gracias!"</p>
+        <div class="r-author">
+          <div class="r-ava">MP</div>
+          <div><div class="r-name">María Pérez</div><div class="r-date">Hace 2 meses</div></div>
+        </div>
+      </div>
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"Precios justos y servicio de primera. Mi mascota está en las mejores manos en esta clínica."</p>
+        <div class="r-author">
+          <div class="r-ava">CR</div>
+          <div><div class="r-name">Carlos Rodríguez</div><div class="r-date">Hace 1 mes</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-action">
+    <a href="https://www.google.com/maps/place/?q=place_id:ChIJObqL2VL7oI8Ri_bO302OMvE" target="_blank" class="btn-primary" style="background: var(--violet);">
+      <i class="fab fa-google"></i> Ver en Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- ══ CTA BAND ══ -->
+<div class="cta-band reveal" id="contacto">
+  <div class="cta-text">
+    <div class="tag">Agenda tu cita</div>
+    <h2 class="sec-title">¿Listo para darle lo mejor a tu mascota?</h2>
+    <p>Respuesta inmediata por WhatsApp. Sin filas, sin esperas innecesarias.</p>
+  </div>
+  <div class="cta-btns">
+    <a href="https://wa.me/50672925751" class="btn-primary">
+      <i class="fab fa-whatsapp"></i> Escribir por WhatsApp
+    </a>
+    <a href="tel:22620400" class="btn-phone">
+      <i class="fas fa-phone"></i> Llamar: 2262-0400
+    </a>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <div class="f-logo">
+        <div class="f-logo-paw">🐾</div>
+        MR. PATITAS
+      </div>
+      <p>Clínica veterinaria de confianza en San Pablo de Barva. Cuidamos a tu mascota como si fuera nuestra.</p>
+      <div class="f-socials">
+        <a href="https://www.instagram.com/clinica_veterinaria_mr.patitas/" target="_blank" class="f-soc"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/ClinicaveterinariaMr.Patitas/" target="_blank" class="f-soc"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/50672925751" target="_blank" class="f-soc"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="f-col">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="servicios.html">Cirugía veterinaria</a></li>
+        <li><a href="servicios.html">Laboratorio</a></li>
+        <li><a href="servicios.html">Grooming</a></li>
+        <li><a href="servicios.html">Vacunación</a></li>
+        <li><a href="servicios.html">Diagnóstico por imagen</a></li>
+        <li><a href="servicios.html">Pet Shop</a></li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h5>Clínica</h5>
+      <ul>
+        <li><a href="#nosotros">Quiénes somos</a></li>
+        <li><a href="galeria.html">Galería</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="https://www.google.com/maps/place/?q=place_id:ChIJObqL2VL7oI8Ri_bO302OMvE" target="_blank">Cómo llegar</a></li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h5>Contacto</h5>
+      <div class="f-contact-row"><i class="fas fa-map-marker-alt"></i><span>San Pablo de Barva, camino a Puente Salas</span></div>
+      <div class="f-contact-row"><i class="fas fa-phone"></i><span>2262-0400</span></div>
+      <div class="f-contact-row"><i class="fab fa-whatsapp"></i><span>+506 7292-5751</span></div>
+      <div class="f-contact-row"><i class="fas fa-clock"></i><span>Lun–Sáb 8AM–10PM<br>Dom 8AM–5PM</span></div>
+    </div>
+  </div>
+
+  <div class="footer-bot">
+    <span>© 2026 MR Patitas. Todos los derechos reservados.</span>
+    <span>Hecho con 🐾 en Costa Rica</span>
+  </div>
+</footer>
+
+<!-- ══ WHATSAPP FLOAT ══ -->
+<div class="wa-float">
+  <div class="wa-tip">¡Escríbenos ahora!</div>
+  <a href="https://wa.me/50672925751" target="_blank">
+    <div class="wa-bubble"><i class="fab fa-whatsapp"></i></div>
+  </a>
+</div>
+
+<!-- ══ COOKIE BAR ══ -->
+<div class="cookie" id="cookieBar">
+  <p>🍪 Usamos cookies para mejorar tu experiencia. Al continuar navegando, aceptas nuestra política de privacidad.</p>
+  <div class="cookie-btns">
+    <button class="cookie-ok" onclick="cookieOK()">Aceptar</button>
+    <button class="cookie-no" onclick="cookieNo()">Rechazar</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   MR. PATITAS — ENGINE v8.0
+══════════════════════════════════════ */
+class PatitasEngine {
+  constructor() {
+    this.nav       = document.getElementById('nav');
+    this.cDot      = document.getElementById('c-dot');
+    this.cRing     = document.getElementById('c-ring');
+    this.mx = 0; this.my = 0;
+    this.rx = 0; this.ry = 0;
+
+    this.init();
+  }
+
+  init() {
+    this.cursor();
+    this.navScroll();
+    this.reveal();
+    this.bgPaws();
+    this.cookieInit();
+    this.touchPaws();
+    console.log('🐾 MR. PATITAS Engine v8.0 ready.');
+  }
+
+  /* Custom cursor */
+  cursor() {
+    document.addEventListener('mousemove', e => {
+      this.mx = e.clientX; this.my = e.clientY;
+      this.cDot.style.left = e.clientX + 'px';
+      this.cDot.style.top  = e.clientY + 'px';
+    });
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const tick = () => {
+      this.rx = lerp(this.rx, this.mx, .11);
+      this.ry = lerp(this.ry, this.my, .11);
+      this.cRing.style.left = this.rx + 'px';
+      this.cRing.style.top  = this.ry + 'px';
+      requestAnimationFrame(tick);
+    };
+    tick();
+
+    // hover state
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    // paw on click
+    document.addEventListener('click', e => {
+      if (!e.target.closest('a') && !e.target.closest('button')) {
+        this.spawnPaw(e.clientX, e.clientY);
+      }
+    });
+  }
+
+  /* Navbar scroll */
+  navScroll() {
+    const h = () => this.nav.classList.toggle('stuck', window.scrollY > 60);
+    window.addEventListener('scroll', h, { passive: true });
+    h();
+  }
+
+  /* Scroll reveal */
+  reveal() {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+
+  /* Background floating paws */
+  bgPaws() {
+    const layer = document.getElementById('pawsLayer');
+    for (let i = 0; i < 7; i++) {
+      const s = document.createElement('span');
+      s.className = 'paw-bg'; s.textContent = '🐾';
+      s.style.left             = Math.random() * 100 + '%';
+      s.style.animationDuration = (18 + Math.random() * 16) + 's';
+      s.style.animationDelay    = -(Math.random() * 24) + 's';
+      s.style.fontSize          = (.9 + Math.random() * 1.2) + 'rem';
+      layer.appendChild(s);
+    }
+  }
+
+  /* Cookie bar */
+  cookieInit() {
+    if (!localStorage.getItem('patitas-cookie')) {
+      setTimeout(() => document.getElementById('cookieBar').classList.add('show'), 1800);
+    }
+  }
+
+  /* Spawn paw particle */
+  spawnPaw(x, y) {
+    const p = document.createElement('div');
+    p.className = 'paw-part';
+    p.textContent = '🐾';
+    p.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg');
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 950);
+  }
+
+  /* Touch paws (mobile) */
+  touchPaws() {
+    window.addEventListener('touchstart', e => {
+      [...e.touches].forEach(t => this.spawnPaw(t.clientX, t.clientY));
+    }, { passive: true });
+  }
+}
+
+function cookieOK() {
+  localStorage.setItem('patitas-cookie', '1');
+  document.getElementById('cookieBar').classList.remove('show');
+}
+function cookieNo() {
+  localStorage.setItem('patitas-cookie', '0');
+  document.getElementById('cookieBar').classList.remove('show');
+}
+
+document.addEventListener('DOMContentLoaded', () => new PatitasEngine());
+</script>
+</body>
+</html>
